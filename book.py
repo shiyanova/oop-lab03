@@ -29,7 +29,7 @@ class Book:
             raise ValueError("Количество страниц должно быть больше нуля.")
         self.__pages = value
 
-    def calculate_reading_time(self, pages_per_hour=30):
+    def calculate_reading_time(self, pages_per_hour=0):
         """Расчёт времени чтения книги в часах."""
         if pages_per_hour <= 0:
             raise ValueError("Скорость чтения должна быть больше нуля.")
