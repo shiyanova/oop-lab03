@@ -42,3 +42,33 @@ class Book:
         print(f"Год издания: {self.__year}")
         print(f"Количество страниц: {self.__pages}")
         print(f"Время чтения: {self.calculate_reading_time():.1f} ч.")
+
+
+if __name__ == "__main__":
+    book1 = Book("Мастер и Маргарита", "Михаил Булгаков", 1967, 480)
+    book2 = Book("Преступление и наказание", "Фёдор Достоевский", 1866, 672)
+    book3 = Book("Евгений Онегин", "Александр Пушкин", 1833, 224)
+
+    print("=== ИНФОРМАЦИЯ О КНИГАХ ===")
+    book1.display_info()
+    book2.display_info()
+    book3.display_info()
+
+    books = [book1, book2, book3]
+    fastest_book = min(books, key=lambda book: book.calculate_reading_time())
+
+    print("\n=== ИТОГОВАЯ ЗАДАЧА ===")
+    print(f"Быстрее всего можно прочитать книгу "
+          f"\"{fastest_book.title}\".")
+    print(f"Время чтения: {fastest_book.calculate_reading_time():.1f} ч.")
+
+    print("\n=== ПРОВЕРКА ИНВАРИАНТОВ ===")
+    try:
+        Book("Ошибка", "Автор", 900, 100)
+    except ValueError as error:
+        print(f"Ошибка: {error}")
+
+    try:
+        book1.pages = 0
+    except ValueError as error:
+        print(f"Ошибка: {error}")
