@@ -35,6 +35,12 @@ class Book:
             raise ValueError("Скорость чтения должна быть больше нуля.")
         return self.__pages / pages_per_hour
 
+    def calculate_reading_days(self, hours_per_day=1):
+        """Расчёт количества дней чтения."""
+        if hours_per_day <= 0:
+            raise ValueError("Количество часов должно быть больше нуля.")
+        return self.calculate_reading_time() / hours_per_day
+
     def display_info(self):
         """Вывод информации о книге."""
         print(f"\nНазвание: {self.title}")
